@@ -74,7 +74,7 @@
     <a href="mailto:marcochen.work@gmail.com" target="_blank" rel="noopener noreferrer">email</a>
     <a href="https://github.com/Marco-Chen-06" target="_blank" rel="noopener noreferrer">github</a>
     <a href="https://www.linkedin.com/in/marco-c2006/" target="_blank" rel="noopener noreferrer">linkedin</a>
-    <a href="resumes/marco_resume_9_7_2026.pdf" target="_blank" rel="noopener noreferrer">resume</a>
+    <a href="resumes/marco_resume_10_9_2026.pdf" target="_blank" rel="noopener noreferrer">resume</a>
   </p>
 </header>
 
@@ -87,13 +87,15 @@
   <h2>linux kernel</h2>
   <ul>
     <li class="item">
-      <b>max30102 NULL-pointer dereference fix</b> <span class="when">applied to the IIO tree</span>: the threaded IRQ handler dereferenced
-      <code>active_scan_mask</code> outside buffered mode; found and reproduced on hardware,
-      accepted after four revisions of maintainer review.
-       <span style="white-space: nowrap">
+      <b>max30102 NULL-pointer dereference fix</b> <span class="when">merged to mainline, backported to stable</span>: the threaded IRQ handler dereferenced
+      <code>active_scan_mask</code> outside buffered mode; found on hardware, reproduced by disconnecting
+      the interrupt line, and accepted after four revisions of maintainer review.
+      <span style="white-space: nowrap">
+        <a href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=f0ea4824deebf21dacfbe397c4b0a5fd3e745a8d" target="_blank" rel="noopener noreferrer">commit</a> ·
         <a href="https://lore.kernel.org/linux-iio/20260810005340.638d6b1b@jic23-huawei/t/#u" target="_blank" rel="noopener noreferrer">discussion</a>
       </span>
     </li>
+
     <li class="item">
       <b>bma400: runtime power management</b> <span class="when">in progress</span>: implementing
       runtime PM for the Bosch BMA400 accelerometer driver; design proposal is currently being drafted.
@@ -115,21 +117,22 @@
   <h2>projects</h2>
   <ul>
     <li class="item">
-      <b>OTA firmware update system</b> <span class="when">Aug 2026 – present</span>: device half of a
-      two-person A/B update system: stage-2 bootloader and linker scripts on STM32L4 dual-bank flash,
-      designed so power loss at any point leaves the previous image bootable. So far I have written the 
-      minimal linker script and ARM assembly startup code that loads an application. Work in progress under 
-      /firmware.
+      <b>OTA firmware update system</b> <span class="when">Aug 2026 – present</span>: device half of an 
+      A/B update system, a stage-2 bootloader on STM32L4 dual-bank flash designed so power
+      loss at any point leaves the previous image bootable. So far I have written the minimal linker
+      script and ARM assembly startup code and brings up a bare-metal application. Work in progress under /firmware.
       <a href="https://github.com/ProgrammerDummy/roachswarm/tree/mchen/minimal-bootloader" target="_blank" rel="noopener noreferrer">repo</a>
     </li>
     <li class="item">
       <b>MCP2518FD SPI-to-CAN driver</b> <span class="when">Feb – Apr 2026</span>: CAN 2.0 driver for
-      RP2350 written from the MCP25XXFD datasheets, for the Cooper Union IGVC vehicle.
+      RP2350 written from the MCP25XXFD datasheets, for the Cooper Union IGVC vehicle. Traffic verified
+      on an oscilloscope and against a USB-to-CAN adapter running can-utils.
       <a href="https://github.com/Marco-Chen-06/spi-to-can-rp2350" target="_blank" rel="noopener noreferrer">repo</a>
     </li>
+
     <li class="item">
       <b>STM32 health wearable</b> <span class="when">June – July 2026</span>: FreeRTOS system with
-      interrupt-driven I2C drivers for a BMI270 and MAX30102 and a fall-detection state machine,
+      interrupt-driven I2C drivers for a BMI270 and MAX30102, an AD8232 ECG front end, and a fall-detection state machine,
       written up as an IEEE-format report.
       <a href="https://github.com/Marco-Chen-06/stm32-health-wearable" target="_blank" rel="noopener noreferrer">repo</a>
     </li>
