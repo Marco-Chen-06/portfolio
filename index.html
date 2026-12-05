@@ -94,9 +94,7 @@
 
 <section>
   <h2>about</h2>
-  <p> I'm Marco, an electrical engineering junior at The Cooper Union. I write
-    device drivers from datasheets, lead firmware for our autonomous vehicle team, and have
-    six patches in the Linux kernel's IIO subsystem.</p>
+  <p>I'm Marco, an electrical engineering junior at The Cooper Union. I write device drivers from datasheets, lead firmware for our autonomous vehicle team, and have six patches in the Linux kernel's IIO subsystem.</p>
   <figure>
     <img src="images/lkmp_setup.jpg"
          alt="MAX30102 pulse oximeter wired to a Raspberry Pi 4 on a breadboard">
@@ -109,31 +107,29 @@
   <ul>
     <li class="item">
       <b>max30102 NULL-pointer dereference fix</b> <span class="when">merged to mainline, backported to stable</span>: the threaded IRQ handler dereferenced
-      <code>active_scan_mask</code> outside buffered mode; found on hardware, reproduced by disconnecting
-      the interrupt line, and accepted after four revisions of maintainer review.
+      <code>active_scan_mask</code> outside buffered mode. I found it after pulling the interrupt wire on my breadboard by accident, then used that as my reproducer. Accepted after four revisions of maintainer review.
       <span style="white-space: nowrap">
         <a href="https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=f0ea4824deebf21dacfbe397c4b0a5fd3e745a8d" target="_blank" rel="noopener noreferrer">commit</a> ·
         <a href="https://lore.kernel.org/linux-iio/20260810005340.638d6b1b@jic23-huawei/t/#u" target="_blank" rel="noopener noreferrer">discussion</a>
       </span>
     </li>
 
-    <li class="item">
-      <b>max30102 follow-up patch series</b> <span class="when">applied to iio testing branch</span>: renamed <code>max30102_fifo_count()</code> to <code>max30102_fifo_ready()</code> following maintainer review, and propagated I2C read errors from <code>max30102_read_measurement()</code> instead of returning -EINVAL.
+   <li class="item">
+      <b>max30102 follow-up patch series</b> <span class="when">applied to iio testing branch</span>: during review of my NULL dereference fix, the IIO maintainer pointed out that <code>max30102_fifo_count()</code> only ever returned 1, 0, or an error, so I renamed it to <code>max30102_fifo_ready()</code>. I also made <code>max30102_read_measurement()</code> return the actual I2C error instead of <code>-EINVAL</code> for every failure.
       <span style="white-space: nowrap">
         <a href="https://lore.kernel.org/linux-iio/20261128004403.08596c50@jic23-hlaptop/t/#u" target="_blank" rel="noopener noreferrer">discussion</a>
       </span>
     </li>
 
     <li class="item">
-      <b>iio_generic_buffer exit status fix patch series</b> <span class="when">applied to iio testing branch</span>: the IIO buffer test tool exited with status 1 after every successful capture, and 0 when no channels could be enabled; found while scripting buffered-capture tests on the max30102.
+      <b>iio_generic_buffer exit status fix patch series</b> <span class="when">applied to iio testing branch</span>: the IIO buffer test tool exited with status 1 after every successful capture, so my test script on the max30102 thought every run had failed. Then I forgot sudo, and it exited with 0 even though no channels could be enabled and no data was read.
       <span style="white-space: nowrap">
         <a href="https://lore.kernel.org/linux-iio/20261129013251.5548708f@jic23-hlaptop/t/#u" target="_blank" rel="noopener noreferrer">discussion</a>
       </span>
     </li>
 
     <li class="item">
-      <b>bma400: runtime power management</b> <span class="when">TODO cleanup applied, now drafting proposal</span>: removed TODO items that had already
-      been implemented. Currently bringing up the BMA400 breakout board and drafting the proposal.
+      <b>bma400: runtime power management</b> <span class="when">TODO cleanup applied, now drafting proposal</span>: removed TODO items that had already been implemented, and asked to take on the remaining runtime power management TODO. Currently bringing up the BMA400 breakout board and drafting the proposal.
       <span style="white-space: nowrap">
       <a href="https://lore.kernel.org/linux-iio/20260822025258.428c4db9@jic23-huawei/t/#u" target="_blank" rel="noopener noreferrer">discussion</a>
       </span>
@@ -170,9 +166,7 @@
       <a href="https://github.com/ProgrammerDummy/roachswarm/tree/mchen/minimal-bootloader" target="_blank" rel="noopener noreferrer">repo</a>
     </li>
     <li class="item">
-      <b>MCP2518FD SPI-to-CAN driver</b> <span class="when">Feb – Apr 2026</span>: CAN 2.0 driver for
-      RP2350 written from the MCP25XXFD datasheets, for the Cooper Union IGVC vehicle. Traffic verified
-      on an oscilloscope and against a USB-to-CAN adapter running can-utils.
+      <b>MCP2518FD SPI-to-CAN driver</b> <span class="when">Feb – Apr 2026</span>: CAN 2.0 driver for RP2350, written from the MCP25XXFD datasheets after the manufacturer code wouldn't run, for the Cooper Union IGVC vehicle. Traffic verified on an oscilloscope and against a USB-to-CAN adapter running can-utils.
       <a href="https://github.com/Marco-Chen-06/spi-to-can-rp2350" target="_blank" rel="noopener noreferrer">repo</a>
     </li>
 
