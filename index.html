@@ -63,6 +63,20 @@
     font-size: 0.9em;
     color: var(--bright);
   }
+  figure { margin: 1.25rem 0 0; }
+  figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+  }
+  figcaption {
+    margin-top: 0.4rem;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.78rem;
+    color: var(--faint);
+  }
 </style>
 </head>
 <body>
@@ -74,13 +88,20 @@
     <a href="mailto:marcochen.work@gmail.com" target="_blank" rel="noopener noreferrer">email</a>
     <a href="https://github.com/Marco-Chen-06" target="_blank" rel="noopener noreferrer">github</a>
     <a href="https://www.linkedin.com/in/marco-c2006/" target="_blank" rel="noopener noreferrer">linkedin</a>
-    <a href="resumes/marco_resume_10_9_2026.pdf" target="_blank" rel="noopener noreferrer">resume</a>
+    <a href="resumes/marco_resume_12_4_2026.pdf" target="_blank" rel="noopener noreferrer">resume</a>
   </p>
 </header>
 
 <section>
   <h2>about</h2>
-  <p>I am an electrical engineering junior at The Cooper Union focused on embedded firmware.</p>
+  <p> I'm Marco, an electrical engineering junior at The Cooper Union. I write
+    device drivers from datasheets, lead firmware for our autonomous vehicle team, and have
+    six patches in the Linux kernel's IIO subsystem.</p>
+  <figure>
+    <img src="images/lkmp_setup.jpg"
+         alt="MAX30102 pulse oximeter wired to a Raspberry Pi 4 on a breadboard">
+    <figcaption>my testing setup for IIO subsystem patches</figcaption>
+  </figure>
 </section>
 
 <section>
@@ -97,8 +118,22 @@
     </li>
 
     <li class="item">
-      <b>bma400: runtime power management</b> <span class="when">in progress</span>: implementing
-      runtime PM for the Bosch BMA400 accelerometer driver; design proposal is currently being drafted.
+      <b>max30102 follow-up patch series</b> <span class="when">applied to iio testing branch</span>: renamed <code>max30102_fifo_count()</code> to <code>max30102_fifo_ready()</code> following maintainer review, and propagated I2C read errors from <code>max30102_read_measurement()</code> instead of returning -EINVAL.
+      <span style="white-space: nowrap">
+        <a href="https://lore.kernel.org/linux-iio/20261128004403.08596c50@jic23-hlaptop/t/#u" target="_blank" rel="noopener noreferrer">discussion</a>
+      </span>
+    </li>
+
+    <li class="item">
+      <b>iio_generic_buffer exit status fix patch series</b> <span class="when">applied to iio testing branch</span>: the IIO buffer test tool exited with status 1 after every successful capture, and 0 when no channels could be enabled; found while scripting buffered-capture tests on the max30102.
+      <span style="white-space: nowrap">
+        <a href="https://lore.kernel.org/linux-iio/20261129013251.5548708f@jic23-hlaptop/t/#u" target="_blank" rel="noopener noreferrer">discussion</a>
+      </span>
+    </li>
+
+    <li class="item">
+      <b>bma400: runtime power management</b> <span class="when">TODO cleanup applied, now drafting proposal</span>: removed TODO items that had already
+      been implemented. Currently bringing up the BMA400 breakout board and drafting the proposal.
       <span style="white-space: nowrap">
       <a href="https://lore.kernel.org/linux-iio/20260822025258.428c4db9@jic23-huawei/t/#u" target="_blank" rel="noopener noreferrer">discussion</a>
       </span>
@@ -114,13 +149,24 @@
 </section>
 
 <section>
+  <h2>writing</h2>
+  <ul>
+    <li class="item">
+      <b><a href="https://medium.com/@marcochen.work/an-embedded-student-in-the-linux-kernel-mentorship-program-db81256b1958" target="_blank" rel="noopener noreferrer">An Embedded Student in the Linux Kernel Mentorship Program</a></b>
+      <span class="when">Medium · Dec 2026</span>: how a kernel oops from a loose wire became my
+      first patch.
+    </li>
+  </ul>
+</section>
+
+<section>
   <h2>projects</h2>
   <ul>
     <li class="item">
       <b>OTA firmware update system</b> <span class="when">Aug 2026 – present</span>: device half of an 
       A/B update system, a stage-2 bootloader on STM32L4 dual-bank flash designed so power
       loss at any point leaves the previous image bootable. So far I have written the minimal linker
-      script and ARM assembly startup code and brings up a bare-metal application. Work in progress under /firmware.
+      script and ARM assembly startup code that brings up a bare-metal application. Work in progress under /firmware.
       <a href="https://github.com/ProgrammerDummy/roachswarm/tree/mchen/minimal-bootloader" target="_blank" rel="noopener noreferrer">repo</a>
     </li>
     <li class="item">
